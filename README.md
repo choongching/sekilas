@@ -56,6 +56,7 @@ A row of small cards under the top bar. Each card shows a name, the latest numbe
 On a narrow screen the strip scrolls sideways and fades at the right edge to show there's more.
 
 ![Ringgit cards in the price strip, dark mode](docs/screens/zoom-strip-ringgit-dark.png)
+
 ![Fuel cards in the price strip, light mode](docs/screens/zoom-strip-fuel-light.png)
 
 #### The little line charts
@@ -112,30 +113,41 @@ On a phone, the columns become tabs you swipe through, one column at a time, and
 
 On the right on a laptop, and below the headlines on a phone. Each block has a tiny source label in its corner. Tap it to see where the numbers come from.
 
-- **Ringgit.** The same four rates as the strip, with a 7-day line for each.
+#### Ringgit
 
-  | Dark | Light |
-  | --- | --- |
-  | ![Ringgit panel, dark](docs/screens/zoom-ringgit-dark.png) | ![Ringgit panel, light](docs/screens/zoom-ringgit-light.png) |
+The same four rates as the strip, with a 7-day line for each.
 
-- **Waktu solat.** Today's prayer times for Kuala Lumpur and Putrajaya (JAKIM zone WLY01), with the next prayer highlighted.
+| Dark | Light |
+| --- | --- |
+| ![Ringgit panel, dark](docs/screens/zoom-ringgit-dark.png) | ![Ringgit panel, light](docs/screens/zoom-ringgit-light.png) |
 
-  <img src="docs/screens/closeup-solat.png" width="420" alt="Prayer times panel">
+#### Waktu solat
 
-- **Weather.** Any MetMalaysia warnings in force come first, as red rows. Then five cities (KL, Penang, JB, Kuching, KK), each with an icon, a short forecast and a coloured bar from the day's low to its high. Before 6 pm it shows today; after 6 pm, tomorrow. The coloured bars share one scale, so a hotter city shows a warmer, further-right bar at a glance.
+Today's prayer times for Kuala Lumpur and Putrajaya (JAKIM zone WLY01), with the next prayer highlighted.
 
-  | Dark | Light |
-  | --- | --- |
-  | ![Weather panel, dark](docs/screens/zoom-weather-dark.png) | ![Weather panel, light](docs/screens/zoom-weather-light.png) |
+<img src="docs/screens/closeup-solat.png" width="420" alt="Prayer times panel">
 
-  Tap the tiny source label on any panel to see where its numbers come from:
+#### Weather
 
-  <img src="docs/screens/closeup-source.png" width="420" alt="Source details for the weather panel">
+Any MetMalaysia warnings in force come first, as red rows. Then five cities (KL, Penang, JB, Kuching, KK), each with an icon, a short forecast and a coloured bar from the day's low to its high. Before 6 pm it shows today; after 6 pm, tomorrow. The coloured bars share one scale, so a hotter city shows a warmer, further-right bar at a glance.
 
-- **Bursa today.** Market headlines from the outlets on the page. Live share prices need a paid licence from Bursa Malaysia, so these are headlines only.
-  <img src="docs/screens/closeup-bursa.png" width="420" alt="Bursa today panel">
+| Dark | Light |
+| --- | --- |
+| ![Weather panel, dark](docs/screens/zoom-weather-dark.png) | ![Weather panel, light](docs/screens/zoom-weather-light.png) |
 
-- **Coming up.** A short, hand-picked list of dates in the next two weeks, like public holidays. It hides itself when there's nothing coming up.
+Tap the tiny source label on any panel to see where its numbers come from:
+
+<img src="docs/screens/closeup-source.png" width="420" alt="Source details for the weather panel">
+
+#### Bursa today
+
+Market headlines from the outlets on the page. Live share prices need a paid licence from Bursa Malaysia, so these are headlines only.
+
+<img src="docs/screens/closeup-bursa.png" width="420" alt="Bursa today panel">
+
+#### Coming up
+
+A short, hand-picked list of dates in the next two weeks, like public holidays. It hides itself when there's nothing coming up.
 
 ### Loading and updates
 
