@@ -40,6 +40,8 @@ From left to right:
 
 #### One, two or three columns
 
+![One, two and three column layouts](docs/layouts.png)
+
 The column buttons change the layout on a wide screen. Two columns is the default.
 
 | 1 column | 2 columns | 3 columns |
@@ -47,6 +49,8 @@ The column buttons change the layout on a wide screen. Two columns is the defaul
 | ![One column](docs/screens/layout-1col.png) | ![Two columns](docs/screens/layout-2col.png) | ![Three columns](docs/screens/layout-3col.png) |
 
 ### The price strip
+
+![Price strip close-up](docs/prices.png)
 
 A row of small cards under the top bar. Each card shows a name, the latest number, the change from the last reading (a small up or down triangle) and a 7-point line.
 
@@ -101,6 +105,8 @@ Outlet names aren't shown in the rows, to keep the page calm. They're in the hov
 
 #### The hover card
 
+![Hover card close-up](docs/hover.png)
+
 Rest the pointer on any headline to see its details without leaving the page. The card stays inside its own column, as wide as the row, so it never covers the column next to it.
 
 | Dark | Light |
@@ -110,6 +116,8 @@ Rest the pointer on any headline to see its details without leaving the page. Th
 On a phone, the columns become tabs you swipe through, one column at a time, and the side panels sit below.
 
 ### The side panel
+
+![Weather and prayer times panels close-up](docs/weather.png)
 
 On the right on a laptop, and below the headlines on a phone. Each block has a tiny source label in its corner. Tap it to see where the numbers come from.
 
