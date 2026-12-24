@@ -1,0 +1,191 @@
+[
+ {
+  "id": "bernama",
+  "name": "Bernama",
+  "lang": "en+ms",
+  "kind": "rss",
+  "url": "https://www.bernama.com/en/rssfeed.php",
+  "items": 10,
+  "newestAge": null
+ },
+ {
+  "id": "malaysiakini",
+  "name": "Malaysiakini",
+  "lang": "en+ms+zh+ta",
+  "kind": "rss",
+  "url": "https://www.malaysiakini.com/en/rss/news.rss",
+  "items": 10,
+  "newestAge": 1.1
+ },
+ {
+  "id": "fmt",
+  "name": "Free Malaysia Today",
+  "lang": "en+ms",
+  "kind": "news-sitemap",
+  "url": "https://www.freemalaysiatoday.com/news-sitemap.xml",
+  "items": 363,
+  "newestAge": 0.2
+ },
+ {
+  "id": "malaymail",
+  "name": "Malay Mail",
+  "lang": "en",
+  "kind": "rss",
+  "url": "https://www.malaymail.com/feed/rss/malaysia",
+  "items": 50,
+  "newestAge": 0.5
+ },
+ {
+  "id": "nst",
+  "name": "New Straits Times",
+  "lang": "en",
+  "kind": "rss",
+  "url": "https://www.nst.com.my/feed",
+  "items": 50,
+  "newestAge": 0.2
+ },
+ {
+  "id": "thesun",
+  "name": "The Sun",
+  "lang": "en",
+  "kind": "news-sitemap",
+  "url": "https://thesun.my/news-sitemap.xml",
+  "items": 237,
+  "newestAge": 11.4
+ },
+ {
+  "id": "focusmalaysia",
+  "name": "Focus Malaysia",
+  "lang": "en",
+  "kind": "rss",
+  "url": "https://focusmalaysia.my/feed/",
+  "items": 10,
+  "newestAge": 0.8
+ },
+ {
+  "id": "businesstoday",
+  "name": "BusinessToday",
+  "lang": "en",
+  "kind": "news-sitemap",
+  "url": "https://www.businesstoday.com.my/news-sitemap.xml",
+  "items": 148,
+  "newestAge": 0
+ },
+ {
+  "id": "thevibes",
+  "name": "The Vibes",
+  "lang": "en",
+  "kind": "rss",
+  "url": "https://www.thevibes.com/rss",
+  "items": 100,
+  "newestAge": 0.2
+ },
+ {
+  "id": "says",
+  "name": "SAYS",
+  "lang": "en",
+  "kind": "rss",
+  "url": "https://says.com/feed.xml",
+  "items": 100,
+  "newestAge": -6.4
+ },
+ {
+  "id": "lowyat",
+  "name": "Lowyat.NET",
+  "lang": "en",
+  "kind": "news-sitemap",
+  "url": "https://www.lowyat.net/news-sitemap.xml",
+  "items": 21,
+  "newestAge": 0.2
+ },
+ {
+  "id": "paultan",
+  "name": "Paul Tan",
+  "lang": "en",
+  "kind": "news-sitemap",
+  "url": "https://paultan.org/news-sitemap.xml",
+  "items": 43,
+  "newestAge": 0.9
+ },
+ {
+  "id": "bharian",
+  "name": "Berita Harian",
+  "lang": "ms",
+  "kind": "rss",
+  "url": "https://www.bharian.com.my/feed",
+  "items": 50,
+  "newestAge": -7.9
+ },
+ {
+  "id": "hmetro",
+  "name": "Harian Metro",
+  "lang": "ms",
+  "kind": "rss",
+  "url": "https://www.hmetro.com.my/feed",
+  "items": 51,
+  "newestAge": -7.9
+ },
+ {
+  "id": "utusan",
+  "name": "Utusan Malaysia",
+  "lang": "ms",
+  "kind": "rss",
+  "url": "https://www.utusan.com.my/feed/",
+  "items": 10,
+  "newestAge": 0.8
+ },
+ {
+  "id": "kosmo",
+  "name": "Kosmo!",
+  "lang": "ms",
+  "kind": "rss",
+  "url": "https://www.kosmo.com.my/feed/",
+  "items": 10,
+  "newestAge": 1.4
+ },
+ {
+  "id": "astroawani",
+  "name": "Astro Awani",
+  "lang": "ms+en",
+  "kind": "rss",
+  "url": "https://www.astroawani.com/rss.xml",
+  "items": 10,
+  "newestAge": 0.4
+ },
+ {
+  "id": "beritartm",
+  "name": "Berita RTM",
+  "lang": "ms",
+  "kind": "rss",
+  "url": "https://berita.rtm.gov.my/feed/",
+  "items": 10,
+  "newestAge": 0.1
+ },
+ {
+  "id": "harakah",
+  "name": "Harakah",
+  "lang": "ms+en",
+  "kind": "news-sitemap",
+  "url": "https://harakahdaily.net/news-sitemap.xml",
+  "items": 34,
+  "newestAge": 2.6
+ },
+ {
+  "id": "makkalosai",
+  "name": "Makkal Osai",
+  "lang": "ta",
+  "kind": "rss",
+  "url": "https://makkalosai.com.my/feed/",
+  "items": 10,
+  "newestAge": 0.4
+ },
+ {
+  "id": "vanakkam",
+  "name": "Vanakkam Malaysia",
+  "lang": "ta",
+  "kind": "rss",
+  "url": "https://vanakkammalaysia.com.my/feed/",
+  "items": 10,
+  "newestAge": 0.1
+ }
+]

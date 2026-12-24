@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans-condensed/latin-400.css';
+@import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+
+/* Type and spacing measured from Agate's Wire page (see TYPE-SPEC.md) */
+@theme {
+  --font-sans: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+  --color-bg: var(--bg);
+  --color-panel: var(--bg);
+  --color-panel-2: var(--hover);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--muted);
+  --color-accent: var(--accent);
+  --color-hot: var(--down);
+  --color-up: var(--up);
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f1ea, #0f0f0e);
+  --hover: light-dark(#ebe7dd, #1a1a18);
+  --line: light-dark(#d9d4c8, #2b2a27);
+  --ink: light-dark(#1b1a17, #ecebe6);
+  --muted: light-dark(#6f6c64, #8b8a85);
+  --accent: light-dark(#2f5d8a, #7fb0e0);
+  --down: light-dark(#b42318, #ff6b5e);
+  --up: light-dark(#1c7a3e, #3fb871);
+  /* Weather: storm violet, sun amber, and the cool-to-warm temperature bar */
+  --storm: light-dark(#5b4bb7, #a99cf5);
+  --sun: light-dark(#b7791f, #f2b84b);
+  --wx-cool: light-dark(#2f7d8a, #6cc4d0);
+  --wx-warm: light-dark(#c2410c, #f08a4b);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { min-width: 0; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+  font-size: 14px; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+}
+
+/* Column colours: muted inks in Agate's range */
+.desk-politics { --desk: light-dark(#a3342a, #e98a7a); }
+.desk-nation { --desk: light-dark(#2f5d8a, #7fb0e0); }
+.desk-business { --desk: light-dark(#8a5a1f, #d9a45b); }
+.desk-world { --desk: light-dark(#1f6f66, #6cc4b6); }
+.desk-sport { --desk: light-dark(#5f6b1f, #b5c26a); }
+.desk-lifestyle { --desk: light-dark(#7a3f86, #c79ad3); }
+.desk-tech { --desk: light-dark(#4d4a9e, #a39fe6); }
+
+@keyframes shimmer { from { background-position: -200px 0; } to { background-position: 200px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--hover) 0, var(--line) 50%, var(--hover) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes rise { from { opacity: 0.3; } to { opacity: 1; } }
+.rise { animation: rise 0.2s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .skeleton, .rise { animation: none; } }
+
+/* Long text fades out at the end of its line instead of ending in "...". Only text that is cut gets the fade. */
+.fade-end {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+.fade-end[data-clipped] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 4em), transparent);
+}
+
+/* Line charts: thickness and fill come from the Tune panel. */
+.recharts-area-curve { stroke-width: var(--spark-w, 1.25px); }
+.recharts-area-area { fill-opacity: var(--spark-fill, 0.12); }
+/* The price strip fades out at its right edge as a hint that it scrolls. */
+.strip-fade [data-radix-scroll-area-viewport] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}

@@ -1,0 +1,10 @@
+# Sekilas, the page. Cloudflare Pages, free plan.
+# The page itself is static files in dist/. /api/latest is a small Pages Function that reads the collector's database.
+name = "sekilas"
+pages_build_output_dir = "./dist"   # run npm run build first
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "malaysia-news"
+database_id = "YOUR_D1_DATABASE_ID"

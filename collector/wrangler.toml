@@ -1,0 +1,12 @@
+# Sekilas collector. Cloudflare Worker with a D1 database, free plan.
+name = "malaysia-news-collector"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+[triggers]
+crons = ["* * * * *"]   # every minute; each run checks one fifth of the feeds
+
+[[d1_databases]]
+binding = "DB"
+database_name = "malaysia-news"
+database_id = "YOUR_D1_DATABASE_ID"   # printed by: npx wrangler d1 create malaysia-news
