@@ -108,10 +108,6 @@ Rest the pointer on any headline to see its details without leaving the page. Th
 
 On a phone, the columns become tabs you swipe through, one column at a time, and the side panels sit below.
 
-| Headlines | Side panels |
-| --- | --- |
-| <img src="docs/screens/phone-light.png" width="300" alt="Phone, headlines"> | <img src="docs/screens/phone-panels.png" width="300" alt="Phone, side panels"> |
-
 ### The side panel
 
 On the right on a laptop, and below the headlines on a phone. Each block has a tiny source label in its corner. Tap it to see where the numbers come from.
