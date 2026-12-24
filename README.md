@@ -6,7 +6,7 @@
 
 Live at **https://sekilas-7w9.pages.dev**
 
-![Sekilas on a laptop, dark mode](docs/screens/desktop-dark.png)
+![Sekilas on a laptop and a phone](docs/banner.png)
 
 ## What is Sekilas?
 
