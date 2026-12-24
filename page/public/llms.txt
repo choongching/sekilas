@@ -1,0 +1,23 @@
+# Sekilas
+
+> Sekilas ("at a glance" in Malay) puts the latest Malaysian news headlines on one page, sorted into topic columns, with ringgit rates, fuel prices, weather and prayer times. It shows each headline and a link to the outlet that published it, nothing more.
+
+Sekilas is a small, independent side project. It has no ads, no sign-in and no cookies. It runs on Cloudflare's free plan. The code is open source under the MIT licence.
+
+## What the page shows
+
+- Headlines from 21 Malaysian outlets in English, Malay and Tamil, checked every 5 minutes, sorted into 7 columns: Politics, Nation, Business & markets, World, Sport, Entertainment & life, Tech & motoring.
+- Each headline links to the original story on the outlet's own site. Sekilas never copies article text, summaries or photos. Headlines belong to their publishers.
+- Ringgit against USD, SGD, EUR and CNY: Bank Negara Malaysia daily 5 pm middle rates, through data.gov.my (CC BY 4.0).
+- Weekly fuel prices (RON95, BUDI95, RON97, diesel): Ministry of Finance, through data.gov.my (CC BY 4.0).
+- Weather forecasts for 5 cities and weather warnings: MetMalaysia, through data.gov.my (CC BY 4.0).
+- Prayer times for Kuala Lumpur and Putrajaya (JAKIM zone WLY01): JAKIM e-Solat, through waktusolat.app.
+
+## Links
+
+- [Sekilas](https://sekilas-7w9.pages.dev/): the live page
+- [Source code](https://github.com/choongching/sekilas): the collector, the page and a detailed README
+
+## Data
+
+- [Latest snapshot](https://sekilas-7w9.pages.dev/api/latest): JSON, rebuilt every 5 minutes. Fields: built_at; items as [outlet, title, url, time, lang]; markets (ringgit, fuel, weather, warnings, solat). Please check it no more than once every 2 minutes, and link to the outlets when you use a headline.

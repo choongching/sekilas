@@ -198,6 +198,7 @@ A Cloudflare Worker on a one-minute schedule.
 - **`functions/api/latest.js`:** a Pages Function that reads the snapshot row from D1 and sends it as is. It sends an ETag, so when nothing has changed the browser gets a tiny "not modified" answer. It only reads, never writes.
 - **`src/live.ts`:** loads the snapshot, checks again every 2 minutes while the tab is visible, and turns the raw market data into what the panels show (including short English versions of MetMalaysia's Malay forecasts).
 - **`src/lib/clean.js` and `display.js`:** clean headlines and sort them into the seven columns.
+- **`public/`:** the favicon and app icons, the share image (`og.png`, 1200 by 630), `site.webmanifest`, `robots.txt`, `sitemap.xml` and `llms.txt`, a plain summary of the site for AI tools. The page's title, description, share tags and structured data are in `index.html`.
 - **`src/data/preview-snapshot.json`:** a small sample snapshot, used only by the preview build (`npm run build:preview`), which runs without a server.
 
 ## Staying on the free plan
