@@ -122,13 +122,18 @@ export function weather(s: Snapshot | null, now: number) {
   return { cities: out, day, isToday: day === today }
 }
 
-export type Warning = { en: string; ms: string; to: string }
+export type Warning = { en: string; ms: string; to: string; areaEn: string; areaMs: string; textEn: string; textMs: string }
 export function warnings(s: Snapshot | null, now: number) {
   const rows: any[] = s?.markets.warnings?.data ?? []
   const seen = new Set<string>()
-  return rows.filter((w) => !w.to || Date.parse(w.to + '+08:00') > now)
-    .map((w) => ({ en: String(w.en || '').replace(/\s*warning\s*/i, ' ').trim(), ms: String(w.ms || w.en || '').replace(/^amaran\s*/i, '').trim(), to: w.to || '' }))
-    .filter((w) => w.en && !seen.has(w.en) && seen.add(w.en))
+  return rows
+    .filter((w) => !/no advisory|tiada nasihat/i.test(`${w.en} ${w.ms}`) && (!w.to || Date.parse(w.to + '+08:00') > now))
+    // Kept in the collector's order: newest warning first.
+    .map((w): Warning => ({
+      en: String(w.en || '').replace(/\s*warning\s*/i, ' ').trim(), ms: String(w.ms || w.en || '').replace(/^amaran\s*/i, '').trim(), to: w.to || '',
+      areaEn: w.area_en || '', areaMs: w.area_ms || w.area_en || '', textEn: w.text_en || '', textMs: w.text_ms || w.text_en || '',
+    }))
+    .filter((w) => { const k = w.en + '|' + w.areaEn; if (!w.en || seen.has(k)) return false; seen.add(k); return true })
     .slice(0, 3)
 }
 

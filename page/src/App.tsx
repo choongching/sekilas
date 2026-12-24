@@ -29,11 +29,16 @@ type Size = 's' | 'm' | 'l'
 type Space = 'compact' | 'roomy'
 
 // Agate's Reading menu. Sizes measured on agate.now/wire (see TYPE-SPEC.md). The tuning panel adjusts on top of these.
-const FONT: Record<Size, number> = { s: 13, m: 14, l: 16 }
+const FONT: Record<Size, number> = { s: 13, m: 14, l: 17.5 }
 // CC's own tuning (Dec 24, 9:26 am; file cc-settings-sekilas-2026-12-24-b.json) is the default look for Large text with Roomy spacing.
-const CC_DEFAULT: Tune = {
+const CC_BASE: Tune = {
   fs: 14, fsSm: 12, fsLabel: 13, track: 0.02, row: 28, hdr: 30, rows: 10.65, pad: 6, ageW: 34, gap: 4, side: 300, bar: 37, tick: 64, tickW: 134, tickFs: 14, tickLabel: 10.5, tickTag: 9.5, tickChg: 10, tickPad: 9, tickGap: 1, tickLineGap: 2.5, sparkH: 13, sparkW: 0.75, sparkFill: 0.08, tri: 0.54, sideSparkW: 50, lineFade: 0.2, fillFade: 0.05,
 }
+// Dec 24, 2:29 pm: CC asked for Large to be as big as their 125% zoomed view, so every size in their tuning is 25% bigger.
+// Ratios (line strength, fades, triangle size in em, rows per column) stay as they were.
+const LARGE = 1.25
+const SCALE_KEYS: TuneKey[] = ['fs', 'fsSm', 'fsLabel', 'row', 'hdr', 'pad', 'ageW', 'gap', 'side', 'bar', 'tick', 'tickW', 'tickFs', 'tickLabel', 'tickTag', 'tickChg', 'tickPad', 'tickGap', 'tickLineGap', 'sparkH']
+const CC_DEFAULT: Tune = { ...CC_BASE, ...Object.fromEntries(SCALE_KEYS.map((k) => [k, Math.round(CC_BASE[k] * LARGE * 2) / 2])) }
 function readingBase(size: Size, space: Space): Tune {
   if (size === 'l' && space === 'roomy') return CC_DEFAULT
   const fs = FONT[size]
@@ -133,8 +138,8 @@ export default function App() {
   const systemDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
   const isDark = theme === 'dark' || (theme === 'system' && systemDark)
   const base = readingBase(size, space)
-  const [tweak, setTweak] = useState<Partial<Tune>>(() => { try { return JSON.parse(localStorage.getItem('wire-tune-v7') || '{}') } catch { return {} } })
-  useEffect(() => { try { localStorage.setItem('wire-tune-v7', JSON.stringify(tweak)) } catch { /* private mode */ } }, [tweak])
+  const [tweak, setTweak] = useState<Partial<Tune>>(() => { try { return JSON.parse(localStorage.getItem('wire-tune-v8') || '{}') } catch { return {} } })
+  useEffect(() => { try { localStorage.setItem('wire-tune-v8', JSON.stringify(tweak)) } catch { /* private mode */ } }, [tweak])
   const tune: Tune = { ...base, ...tweak }
   const setTune = (k: TuneKey, v: number) => setTweak((t) => ({ ...t, [k]: v }))
   const revealed = useReveal(1 + DESKS.length + SIDE_BLOCKS, !!snap)
@@ -152,7 +157,7 @@ export default function App() {
           <div className="flex items-center gap-2.5">
             <Logo />
             {builtAt > 0 ? (
-              <time dateTime={new Date(builtAt).toISOString()} className="text-[11px] tracking-[0.01em] text-muted" title={t('When these headlines were collected, in Malaysia time')}>
+              <time dateTime={new Date(builtAt).toISOString()} className="text-[calc(var(--fs)*0.79)] tracking-[0.01em] text-muted" title={t('When these headlines were collected, in Malaysia time')}>
                 {t('As of {{when}}', { when: whenLabel(builtAt) })}
               </time>
             ) : !LIVE ? null : <Skeleton className="h-[9px] w-24" />}
@@ -160,9 +165,9 @@ export default function App() {
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-3">
             <Select value={lang} onValueChange={(v) => setLang(v as Lang)}>
-              <SelectTrigger aria-label={t('Show headlines written in')} className="h-11 sm:h-7">
-                <span className="font-mono text-[12px] text-muted">{t('Headlines in')}</span>
-                <span className="text-[14px]"><SelectValue /></span>
+              <SelectTrigger aria-label={t('Show headlines written in')} className="h-11 sm:h-[calc(var(--fs)*2)]">
+                <span className="font-mono text-[calc(var(--fs)*0.86)] text-muted">{t('Headlines in')}</span>
+                <span className="text-[length:var(--fs)]"><SelectValue /></span>
               </SelectTrigger>
               <SelectContent align="end">
                 <SelectGroup><SelectLabel>{t('Show headlines written in')}</SelectLabel></SelectGroup>
@@ -172,7 +177,7 @@ export default function App() {
                     <SelectItem value={l.id} disabled={langCount(l.id) === 0 && l.id !== lang}>
                       <SelectItemText>{t(l.label)}</SelectItemText>
                       {l.native && <span className="text-muted" lang={l.id}>{l.native}</span>}
-                      <span className="ml-auto pl-4 font-mono text-[12px] text-muted">{langCount(l.id) || t('none yet')}</span>
+                      <span className="ml-auto pl-4 font-mono text-[calc(var(--fs)*0.86)] text-muted">{langCount(l.id) || t('none yet')}</span>
                     </SelectItem>
                   </React.Fragment>
                 ))}
@@ -183,8 +188,8 @@ export default function App() {
               <TooltipTrigger asChild>
                 <span className="inline-flex">
                   <ToggleGroup type="single" size="sm" value={ui} onValueChange={(v) => v && setUiLang(v as 'en' | 'ms')} aria-label={t('Interface language')} className="gap-0">
-                    <ToggleGroupItem value="en" lang="en" aria-label="English" className="h-11 rounded-none px-[7px] font-mono text-[11.5px] tracking-[0.04em] sm:h-7">EN</ToggleGroupItem>
-                    <ToggleGroupItem value="ms" lang="ms" aria-label="Bahasa Malaysia" className="h-11 rounded-none px-[7px] font-mono text-[11.5px] tracking-[0.04em] sm:h-7">BM</ToggleGroupItem>
+                    <ToggleGroupItem value="en" lang="en" aria-label="English" className="h-11 rounded-none px-[7px] font-mono text-[calc(var(--fs)*0.82)] tracking-[0.04em] sm:h-[calc(var(--fs)*2)]">EN</ToggleGroupItem>
+                    <ToggleGroupItem value="ms" lang="ms" aria-label="Bahasa Malaysia" className="h-11 rounded-none px-[7px] font-mono text-[calc(var(--fs)*0.82)] tracking-[0.04em] sm:h-[calc(var(--fs)*2)]">BM</ToggleGroupItem>
                   </ToggleGroup>
                 </span>
               </TooltipTrigger>
@@ -193,14 +198,14 @@ export default function App() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <button type="button" onClick={() => setTheme(isDark ? 'light' : 'dark')} aria-label={t(isDark ? 'Switch to light mode' : 'Switch to dark mode')}
-                  className="grid h-11 w-9 place-items-center text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent sm:h-7">
-                  {isDark ? <Sun className="size-4" strokeWidth={1.5} /> : <Moon className="size-4" strokeWidth={1.5} />}
+                  className="grid h-11 w-9 place-items-center text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent sm:h-[calc(var(--fs)*2)]">
+                  {isDark ? <Sun className="size-[calc(var(--fs)*1.15)]" strokeWidth={1.5} /> : <Moon className="size-[calc(var(--fs)*1.15)]" strokeWidth={1.5} />}
                 </button>
               </TooltipTrigger>
               <TooltipContent>{t(isDark ? 'Light mode' : 'Dark mode')}</TooltipContent>
             </Tooltip>
             <Popover>
-              <PopoverTrigger className="h-11 px-2 font-sans text-[18px] font-semibold text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent sm:h-7" aria-label={t('Reading preferences')}>Aa</PopoverTrigger>
+              <PopoverTrigger className="h-11 px-2 font-sans text-[calc(var(--fs)*1.29)] font-semibold text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-accent sm:h-[calc(var(--fs)*2)]" aria-label={t('Reading preferences')}>Aa</PopoverTrigger>
               <PopoverContent align="end" className="w-80">
                 <p className="font-sans text-[20px] font-semibold">{t('Reading')}</p>
                 <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
@@ -226,13 +231,13 @@ export default function App() {
                     <ToggleGroupItem value="dark" className="gap-1 rounded-none"><Moon className="size-3.5" strokeWidth={1.5} aria-hidden />{t('Dark')}</ToggleGroupItem>
                   </ToggleGroup>
                 </div>
-                <p className="mt-3 text-[14px] text-muted">{t("Saved on this device. Auto follows your device's setting. Picking a size or spacing clears your Tune changes.")}</p>
+                <p className="mt-3 text-[length:var(--fs)] text-muted">{t("Saved on this device. Auto follows your device's setting. Picking a size or spacing clears your Tune changes.")}</p>
               </PopoverContent>
             </Popover>
             <ToggleGroup type="single" size="sm" value={cols} onValueChange={(v) => v && setCols(v as '1' | '2' | '3')} aria-label={t('Columns')} className="hidden lg:flex">
-              <ToggleGroupItem value="1" aria-label={t('One column')} className="h-7 rounded-none px-[var(--pad)]"><Rows3 className="size-4" /></ToggleGroupItem>
-              <ToggleGroupItem value="2" aria-label={t('Two columns')} className="h-7 rounded-none px-[var(--pad)]"><Columns2 className="size-4" /></ToggleGroupItem>
-              <ToggleGroupItem value="3" aria-label={t('Three columns')} className="h-7 rounded-none px-[var(--pad)]"><Columns3 className="size-4" /></ToggleGroupItem>
+              <ToggleGroupItem value="1" aria-label={t('One column')} className="h-7 rounded-none px-[var(--pad)]"><Rows3 className="size-[calc(var(--fs)*1.15)]" /></ToggleGroupItem>
+              <ToggleGroupItem value="2" aria-label={t('Two columns')} className="h-7 rounded-none px-[var(--pad)]"><Columns2 className="size-[calc(var(--fs)*1.15)]" /></ToggleGroupItem>
+              <ToggleGroupItem value="3" aria-label={t('Three columns')} className="h-7 rounded-none px-[var(--pad)]"><Columns3 className="size-[calc(var(--fs)*1.15)]" /></ToggleGroupItem>
             </ToggleGroup>
           </div>
         </header>
@@ -508,12 +513,30 @@ function WeatherRows({ cities, warnings }: { cities: City[]; warnings: Warning[]
       {warnings.map((w) => {
         const Icon = /sea|wind|laut|angin/i.test(w.en) ? Waves : CloudLightning
         const what = ms ? w.ms : w.en
-        return (
-          <div key={w.en} className="flex h-[var(--row)] items-center gap-2 border-b border-line border-l-2 border-l-hot bg-[color-mix(in_oklab,var(--down)_9%,transparent)] pl-[calc(var(--pad)-2px)] pr-[var(--pad)]" title={`${what}, ${untilLabel(w.to)}`}>
-            <Icon className="size-[1.05em] shrink-0 text-hot" strokeWidth={1.5} aria-hidden />
-            <span className="min-w-0 flex-1 fade-end text-[length:var(--fs)] font-semibold text-hot">{what}</span>
-            <span className="shrink-0 whitespace-nowrap font-mono text-[length:var(--fs-sm)] text-muted">{untilLabel(w.to)}</span>
+        const where = ms ? w.areaMs : w.areaEn
+        const full = ms ? w.textMs : w.textEn
+        const row = (
+          <div className="flex flex-col justify-center gap-0.5 border-b border-line border-l-2 border-l-hot bg-[color-mix(in_oklab,var(--down)_9%,transparent)] py-[calc(var(--pad)*0.6)] pl-[calc(var(--pad)-2px)] pr-[var(--pad)] text-left">
+            <span className="flex items-center gap-2">
+              <Icon className="size-[1.05em] shrink-0 text-hot" strokeWidth={1.5} aria-hidden />
+              <span className="min-w-0 flex-1 fade-end text-[length:var(--fs)] font-semibold text-hot">{what}</span>
+              <span className="shrink-0 whitespace-nowrap font-mono text-[length:var(--fs-sm)] text-muted">{untilLabel(w.to)}</span>
+            </span>
+            {where && <span className="fade-end pl-[calc(1.05em+0.5rem)] text-[length:var(--fs-sm)] text-ink/80">{where}</span>}
           </div>
+        )
+        if (!full) return <div key={w.en + where}>{row}</div>
+        // Tap or click shows MetMalaysia's full text, with districts and sea areas.
+        return (
+          <Popover key={w.en + where}>
+            <PopoverTrigger asChild><button type="button" className="block w-full focus-visible:outline-2 focus-visible:outline-accent" aria-label={t('{{what}}: details', { what })}>{row}</button></PopoverTrigger>
+            <PopoverContent align="end" className="w-[min(92vw,24rem)] p-3">
+              <p className="text-[14px] font-semibold text-hot">{what}</p>
+              <p className="mt-0.5 font-mono text-[11.5px] text-muted">{untilLabel(w.to)}</p>
+              <p className="mt-2 max-h-[50vh] overflow-auto text-[13px] leading-snug">{full}</p>
+              <p className="mt-2 font-mono text-[10.5px] uppercase tracking-wide text-muted">{t('Source')}: MetMalaysia</p>
+            </PopoverContent>
+          </Popover>
         )
       })}
       {cities.map((w) => {

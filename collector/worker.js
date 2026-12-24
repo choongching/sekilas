@@ -213,7 +213,7 @@ async function ensureTables(env) {
 // If a source fails, the last good copy stays, and its `at` time shows how old it is.
 const DGM = 'https://api.data.gov.my';
 const CITIES = [
-  ['KL', 'Kuala Lumpur'], ['Penang', 'George Town'], ['JB', 'Johor Bahru'], ['Kuching', 'Kuching'], ['KK', 'Kota Kinabalu'],
+  ['KL', 'Kuala Lumpur'], ['Penang', 'Pulau Pinang'], ['JB', 'Johor Bahru'], ['Kuching', 'Kuching'], ['KK', 'Kota Kinabalu'],
 ];
 async function getJson(url) {
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' } });
@@ -248,9 +248,18 @@ export const MARKETS = {
   async warnings() {
     const rows = await getJson(`${DGM}/weather/warning?limit=20`);
     const now = Date.now();
-    return rows.filter((r) => !r.valid_to || Date.parse(r.valid_to + '+08:00') > now)
-      .map((r) => ({ en: r.warning_issue?.title_en, ms: r.warning_issue?.title_bm, issued: r.warning_issue?.issued, from: r.valid_from, to: r.valid_to }))
-      .sort((a, b) => String(b.issued).localeCompare(String(a.issued))).slice(0, 6);
+    const kept = new Map();
+    for (const r of rows) {
+      const en = r.warning_issue?.title_en || '', ms = r.warning_issue?.title_bm || '';
+      if (/no advisory|tiada nasihat/i.test(en + ' ' + ms)) continue; // "no storm right now", not a warning
+      if (r.valid_to && Date.parse(r.valid_to + '+08:00') <= now) continue;
+      const w = { en, ms, issued: r.warning_issue?.issued, from: r.valid_from, to: r.valid_to, ...warningPlaces(en, r.text_en || '', r.text_bm || '') };
+      // The same warning is often listed twice with different end times; keep the one that lasts longest.
+      const key = en + '|' + w.area_en;
+      const had = kept.get(key);
+      if (!had || String(w.to || '') > String(had.to || '')) kept.set(key, w);
+    }
+    return [...kept.values()].sort((a, b) => String(b.issued).localeCompare(String(a.issued))).slice(0, 6);
   },
   // JAKIM prayer times for KL and Putrajaya (zone WLY01) for this month, through waktusolat.app.
   async solat() {
@@ -258,6 +267,39 @@ export const MARKETS = {
     return { zone: r.zone, year: r.year, month: r.month_number, days: (r.prayers || []).map((p) => [p.day, p.hijri, p.fajr, p.syuruk, p.dhuhr, p.asr, p.maghrib, p.isha]) };
   },
 };
+
+// ---------- weather warning places ----------
+// MetMalaysia writes each warning as one long text. The page shows a short, plain "where" line,
+// and keeps a trimmed copy of the full text for anyone who taps to read more.
+const STATES = [
+  ['Perlis', /\bPerlis\b/i], ['Kedah', /\bKedah\b/i], ['Penang', /\b(Pulau Pinang|Penang)\b/i], ['Perak', /\bPerak\b/i],
+  ['Kelantan', /\bKelantan\b/i], ['Terengganu', /\bTerengganu\b/i], ['Pahang', /\bPahang\b/i], ['Selangor', /\bSelangor\b/i],
+  ['Kuala Lumpur', /\b(W\.?\s?P\.?\s*)?Kuala Lumpur\b/i], ['Putrajaya', /\bPutrajaya\b/i], ['Negeri Sembilan', /\b(N\.|Negeri)\s*Sembilan\b/i],
+  ['Melaka', /\b(Melaka|Malacca)\b(?!\s*Strait)/i], ['Johor', /\bJohor\b/i], ['Sabah', /\bSabah\b/i], ['Sarawak', /\bSarawak\b/i], ['Labuan', /\bW\.?\s?P\.?\s*Labuan\b/i],
+];
+// MetMalaysia's shipping areas, grouped into the seas most readers know.
+const SEAS = [
+  [/\b(Condore|Samui|Tioman|Bunguran|Reef North|Reef South|Layang-Layang)\b/i, 'South China Sea', 'Laut China Selatan'],
+  [/\b(Straits? of Melaka|Selat Melaka|Straits? of Malacca)\b/i, 'Straits of Melaka', 'Selat Melaka'],
+  [/\b(Sulu|Palawan)\b/i, 'Sulu Sea', 'Laut Sulu'],
+  [/\b(Labuan|Tawau|Sandakan|Kudat)\b/i, 'waters off Sabah', 'perairan Sabah'],
+];
+const squash = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : t; };
+export function warningPlaces(title, textEn, textMs) {
+  const sea = /sea|laut/i.test(title);
+  let area_en = '', area_ms = '';
+  if (sea) {
+    const seas = SEAS.filter(([re]) => re.test(textEn) || re.test(textMs));
+    area_en = seas.map((x) => x[1]).join(', ');
+    area_ms = seas.map((x) => x[2]).join(', ');
+    if (area_en) { area_en = 'At sea: ' + area_en; area_ms = 'Di laut: ' + area_ms; }
+  } else {
+    const found = STATES.map(([name, re]) => [name, textEn.search(re)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1]).map(([n]) => n);
+    area_en = area_ms = found.join(', ');
+  }
+  return { area_en, area_ms, text_en: squash(textEn, 700), text_ms: squash(textMs, 700) };
+}
+
 // UTC minute of the hour each job runs on. Feeds still run every minute alongside.
 const MARKET_MINUTE = { ringgit: 11, fuel: 21, weather: 31, solat: 51 };
 export async function runMarket(env, name, now = Date.now()) {
