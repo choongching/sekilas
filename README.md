@@ -8,14 +8,6 @@ Live at **https://sekilas-7w9.pages.dev**
 
 ![Sekilas on a laptop, dark mode](docs/screens/desktop-dark.png)
 
-<table>
-<tr>
-<td width="62%"><img src="docs/screens/desktop-light.png" alt="Sekilas in light mode"></td>
-<td><img src="docs/screens/phone-dark.png" alt="Sekilas on a phone"></td>
-</tr>
-<tr><td align="center">Light mode</td><td align="center">On a phone</td></tr>
-</table>
-
 ## What is Sekilas?
 
 *Sekilas* means "at a glance" in Malay, and that's the whole idea.
@@ -45,14 +37,6 @@ From left to right:
 - **Sun or moon.** Light or dark mode.
 - **Aa.** Reading settings: type size (small, medium, large), spacing (compact or roomy) and theme (auto, light, dark). Auto follows your device.
 - **Column buttons.** On a wide screen, show the headlines in 1, 2 or 3 columns.
-
-<table>
-<tr>
-<td><img src="docs/screens/closeup-reading.png" alt="Reading settings menu"></td>
-<td><img src="docs/screens/desktop-bm.png" alt="The page with the interface in Bahasa Malaysia"></td>
-</tr>
-<tr><td align="center">The Aa reading menu</td><td align="center">Interface in Bahasa Malaysia</td></tr>
-</table>
 
 #### One, two or three columns
 
