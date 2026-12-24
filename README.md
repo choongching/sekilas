@@ -6,7 +6,15 @@
 
 Live at **https://sekilas-7w9.pages.dev**
 
-![Sekilas on a laptop, dark mode](docs/screenshot.png)
+![Sekilas on a laptop, dark mode](docs/screens/desktop-dark.png)
+
+<table>
+<tr>
+<td width="62%"><img src="docs/screens/desktop-light.png" alt="Sekilas in light mode"></td>
+<td><img src="docs/screens/phone-dark.png" alt="Sekilas on a phone"></td>
+</tr>
+<tr><td align="center">Light mode</td><td align="center">On a phone</td></tr>
+</table>
 
 ## What is Sekilas?
 
@@ -27,6 +35,8 @@ A few promises:
 
 ### The top bar
 
+![The top bar](docs/screens/closeup-header.png)
+
 From left to right:
 
 - **Logo and "As of" time.** Shows when the headlines were last collected, in Malaysia time. If updates stop, a small red note appears beside it, for example "Updates paused until 8 am".
@@ -36,6 +46,22 @@ From left to right:
 - **Aa.** Reading settings: type size (small, medium, large), spacing (compact or roomy) and theme (auto, light, dark). Auto follows your device.
 - **Column buttons.** On a wide screen, show the headlines in 1, 2 or 3 columns.
 
+<table>
+<tr>
+<td><img src="docs/screens/closeup-reading.png" alt="Reading settings menu"></td>
+<td><img src="docs/screens/desktop-bm.png" alt="The page with the interface in Bahasa Malaysia"></td>
+</tr>
+<tr><td align="center">The Aa reading menu</td><td align="center">Interface in Bahasa Malaysia</td></tr>
+</table>
+
+#### One, two or three columns
+
+The column buttons change the layout on a wide screen. Two columns is the default.
+
+| 1 column | 2 columns | 3 columns |
+| --- | --- | --- |
+| ![One column](docs/screens/layout-1col.png) | ![Two columns](docs/screens/layout-2col.png) | ![Three columns](docs/screens/layout-3col.png) |
+
 ### The price strip
 
 A row of small cards under the top bar. Each card shows a name, the latest number, the change from the last reading (a small up or down triangle) and a 7-point line.
@@ -44,6 +70,22 @@ A row of small cards under the top bar. Each card shows a name, the latest numbe
 - **Fuel:** RON95, BUDI95 (the subsidised price), RON97 and diesel, per litre. These change once a week, so they're marked "Weekly".
 
 On a narrow screen the strip scrolls sideways and fades at the right edge to show there's more.
+
+![Ringgit cards in the price strip, dark mode](docs/screens/zoom-strip-ringgit-dark.png)
+![Fuel cards in the price strip, light mode](docs/screens/zoom-strip-fuel-light.png)
+
+#### The little line charts
+
+Each card and each ringgit row has a small line, a bit like a stock app:
+
+- **Smooth curves** with a soft, see-through fill underneath.
+- **Fades from old to new.** The line and fill are faint on the left (oldest) and full strength on the right (latest), so your eye lands on today.
+- **Colour tells the direction.** Green when the latest move is up, red when it's down, grey when nothing changed.
+- **A small triangle** points up or down beside the change, instead of a plus or minus sign.
+
+| Dark | Light |
+| --- | --- |
+| ![Fuel lines, dark](docs/screens/zoom-strip-fuel-dark.png) | ![Ringgit lines, light](docs/screens/zoom-strip-ringgit-light.png) |
 
 ### The headline columns
 
@@ -70,16 +112,49 @@ In each column:
 
 Outlet names aren't shown in the rows, to keep the page calm. They're in the hover card.
 
-On a phone, the columns become tabs you swipe through, one column at a time.
+![A headline column](docs/screens/closeup-column.png)
+
+#### The hover card
+
+Rest the pointer on any headline to see its details without leaving the page. The card stays inside its own column, as wide as the row, so it never covers the column next to it.
+
+| Dark | Light |
+| --- | --- |
+| ![Hover card, dark](docs/screens/zoom-hover-dark.png) | ![Hover card, light](docs/screens/zoom-hover-light.png) |
+
+On a phone, the columns become tabs you swipe through, one column at a time, and the side panels sit below.
+
+| Headlines | Side panels |
+| --- | --- |
+| <img src="docs/screens/phone-light.png" width="300" alt="Phone, headlines"> | <img src="docs/screens/phone-panels.png" width="300" alt="Phone, side panels"> |
 
 ### The side panel
 
 On the right on a laptop, and below the headlines on a phone. Each block has a tiny source label in its corner. Tap it to see where the numbers come from.
 
 - **Ringgit.** The same four rates as the strip, with a 7-day line for each.
+
+  | Dark | Light |
+  | --- | --- |
+  | ![Ringgit panel, dark](docs/screens/zoom-ringgit-dark.png) | ![Ringgit panel, light](docs/screens/zoom-ringgit-light.png) |
+
 - **Waktu solat.** Today's prayer times for Kuala Lumpur and Putrajaya (JAKIM zone WLY01), with the next prayer highlighted.
-- **Weather.** Any MetMalaysia warnings in force come first, as red rows. Then five cities (KL, Penang, JB, Kuching, KK), each with an icon, a short forecast and a coloured bar from the day's low to its high. Before 6 pm it shows today; after 6 pm, tomorrow.
+
+  <img src="docs/screens/closeup-solat.png" width="420" alt="Prayer times panel">
+
+- **Weather.** Any MetMalaysia warnings in force come first, as red rows. Then five cities (KL, Penang, JB, Kuching, KK), each with an icon, a short forecast and a coloured bar from the day's low to its high. Before 6 pm it shows today; after 6 pm, tomorrow. The coloured bars share one scale, so a hotter city shows a warmer, further-right bar at a glance.
+
+  | Dark | Light |
+  | --- | --- |
+  | ![Weather panel, dark](docs/screens/zoom-weather-dark.png) | ![Weather panel, light](docs/screens/zoom-weather-light.png) |
+
+  Tap the tiny source label on any panel to see where its numbers come from:
+
+  <img src="docs/screens/closeup-source.png" width="420" alt="Source details for the weather panel">
+
 - **Bursa today.** Market headlines from the outlets on the page. Live share prices need a paid licence from Bursa Malaysia, so these are headlines only.
+  <img src="docs/screens/closeup-bursa.png" width="420" alt="Bursa today panel">
+
 - **Coming up.** A short, hand-picked list of dates in the next two weeks, like public holidays. It hides itself when there's nothing coming up.
 
 ### Loading and updates
@@ -95,7 +170,9 @@ A hidden design panel for fine-tuning the look. Add `?tune` to the end of the ad
 - **Top strip:** bar height, card size and padding, and the size of each label and number.
 - **Lines:** line thickness, fill under the line, how much the oldest end fades, triangle size and line width in the side panel.
 
-Changes save in your browser. Picking a new size or spacing in the Aa menu resets them.
+Changes save in your browser. Picking a new size or spacing in the Aa menu resets them. "Copy settings" copies your tuning as text, so it can become the new default.
+
+<img src="docs/screens/closeup-tune.png" width="340" alt="The Tune panel">
 
 ## How it works
 
@@ -235,7 +312,7 @@ collector/     the Cloudflare Worker that gathers headlines and market data
 page/          the page people see
   src/           React app (App.tsx is the page; live.ts loads data)
   functions/     /api/latest, the read-only Pages Function
-docs/          logo, screenshot and the type spec
+docs/          logo, screenshots and the type spec
 ```
 
 ## Licence
