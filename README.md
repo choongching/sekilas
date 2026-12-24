@@ -113,7 +113,7 @@ Rest the pointer on any headline to see its details without leaving the page. Th
 | --- | --- |
 | ![Hover card, dark](docs/screens/zoom-hover-dark.png) | ![Hover card, light](docs/screens/zoom-hover-light.png) |
 
-On a phone, the columns become tabs you swipe through, one column at a time, and the side panels sit below.
+On a phone, the top bar shrinks to one slim row with the logo, the time and a settings button. That button opens a sheet with the headline language, the page language, the text size and the theme, each with big buttons that are easy to tap. The columns become tabs you swipe through, one column at a time, and the side panels sit below.
 
 ### The side panel
 

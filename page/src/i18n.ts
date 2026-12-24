@@ -70,6 +70,8 @@ const ms: Record<string, string> = {
   'Waiting for the first update': 'Menunggu kemas kini pertama',
   'Preview with sample headlines': 'Pratonton dengan tajuk contoh',
   '{{what}}: details': '{{what}}: butiran',
+  Settings: 'Tetapan', Done: 'Selesai', All: 'Semua', 'Show headlines in': 'Tunjuk tajuk dalam', 'Filters the news. Nothing is translated.': 'Menapis berita. Tiada yang diterjemah.',
+  'Page language': 'Bahasa halaman', 'Menus and labels only.': 'Menu dan label sahaja.', 'Text size': 'Saiz teks',
   About: 'Perihal', 'About Sekilas': 'Perihal Sekilas',
   'Sekilas puts the latest Malaysian headlines on one page. It shows each headline and a link to the outlet that published it, nothing more. Tap a headline to read the full story on the outlet’s own site.':
     'Sekilas menghimpunkan tajuk berita terkini Malaysia dalam satu halaman. Ia hanya menunjukkan tajuk dan pautan ke media yang menerbitkannya. Tekan tajuk untuk membaca berita penuh di laman media itu sendiri.',

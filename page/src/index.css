@@ -86,3 +86,13 @@ body {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
 }
+
+/* Phone bottom sheet */
+.sheet-overlay[data-state='open'] { animation: sheet-fade 180ms ease-out; }
+.sheet-panel[data-state='open'] { animation: sheet-up 240ms cubic-bezier(.2,.8,.2,1); }
+@keyframes sheet-fade { from { opacity: 0 } }
+@keyframes sheet-up { from { transform: translateY(100%) } }
+@media (prefers-reduced-motion: reduce) { .sheet-overlay[data-state='open'], .sheet-panel[data-state='open'] { animation: none; } }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+/* Phone header options: a slimmer price strip so the first headline sits higher. */
+@media (max-width: 767px) { .mh-strip { --tick: 58px; --tick-w: 136px; --tick-pad: 10px; --tick-fs: 15px; --tick-label: 11px; --tick-tag: 9px; --tick-chg: 10.5px; --spark-h: 9px; --tick-line-gap: 3px; --tick-gap: 1px; } }

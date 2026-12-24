@@ -17,6 +17,7 @@ import { Tuner, toCss, type Tune, type TuneKey } from '@/Tuner'
 import { cn } from '@/lib/utils'
 import { BrandMark } from '@/components/BrandMark'
 import { useTranslation } from 'react-i18next'
+import { MH, MobileHeader } from '@/MobileHeader'
 import { t, age as ageText, clock, month, setUiLang, isMs } from '@/i18n'
 
 type Row = {
@@ -151,8 +152,13 @@ export default function App() {
 
   return (
     <TooltipProvider delayDuration={250}>
-      <div className="flex min-h-full flex-col" style={toCss(tune)}>
-        <header className="sticky top-0 z-20 flex min-h-[var(--bar)] flex-wrap items-center gap-x-5 gap-y-1 border-b border-line bg-bg px-2">
+      <div className={cn('flex min-h-full flex-col', MH === 'c' && 'pb-16 md:pb-0')} style={toCss(tune)}>
+        {MH && (
+          <div className="contents md:hidden">
+            <MobileHeader v={MH} p={{ logo: <Logo />, when: builtAt > 0 ? t('As of {{when}}', { when: whenLabel(builtAt) }) : '', status: <StatusNote status={status} />, lang, setLang, langs: LANGS, count: langCount, ui, setUi: setUiLang, size, setSize: (v) => { setSize(v); setTweak({}) }, theme, setTheme }} />
+          </div>
+        )}
+        <header className={cn('sticky top-0 z-20 min-h-[var(--bar)] flex-wrap items-center gap-x-5 gap-y-1 border-b border-line bg-bg px-2', MH ? 'hidden md:flex' : 'flex')}>
           {/* Wordmark with a quiet timestamp beside it, sharing its baseline. */}
           <div className="flex items-center gap-2.5">
             <Logo />
@@ -242,7 +248,7 @@ export default function App() {
           </div>
         </header>
 
-        <Ticker ready={revealed > 0} snap={snap} />
+        <div className={cn('contents', MH && 'mh-strip')}><Ticker ready={revealed > 0} snap={snap} /></div>
 
         {/* Desktop and tablet: the grid */}
         <main className="hidden flex-1 bg-bg md:grid md:grid-cols-[minmax(0,1fr)_var(--side)]">
